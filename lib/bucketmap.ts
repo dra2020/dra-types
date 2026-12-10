@@ -31,4 +31,6 @@ export const BucketMap: any =
     'downloads-dev': 'dra-uswest-downloads',
     'editcache': 'dra-uswest-editcache',
     'editcache-dev': 'dra-uswest-editcache-dev',
+    'pipeline': 'dra-pipeline',
+    'pipeline-dev': 'dra-pipeline-dev',
   }

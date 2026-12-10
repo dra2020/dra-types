@@ -397,6 +397,29 @@ export let Schemas: any = {
           { published: 'HASH' },
         ],  // sparse
     },
+  // Audit trail for builtin dataset imports (fn-all test/importdataset.ts with a multi-dataset metafile).
+  // One row per completed import. metakey and datakey name the metafile and datafile used, saved in the
+  // 'pipeline' bucket. datasets maps each builtin key to the dataset id (and data blob id) it wrote.
+  'pipeline':
+    {
+      FileOptions: { map: true },
+      Schema: {
+        id: 'S',
+        createTime: 'S',
+        createdBy: 'S',
+        state: 'S',
+        datasource: 'S',
+        builtins: 'L',
+        datasets: 'M',
+        metakey: 'S',
+        datakey: 'S',
+        file: 'S',
+        official: 'BOOL',
+        published: 'BOOL',
+        force: 'BOOL',
+      },
+      KeySchema: { id: 'HASH' },
+    },
   'places':
     {
       FileOptions: { map: true },
