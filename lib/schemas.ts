@@ -397,9 +397,11 @@ export let Schemas: any = {
           { published: 'HASH' },
         ],  // sparse
     },
-  // Audit trail for builtin dataset imports (fn-all test/importdataset.ts with a multi-dataset metafile).
-  // One row per completed import. metakey and datakey name the metafile and datafile used, saved in the
-  // 'pipeline' bucket. datasets maps each builtin key to the dataset id (and data blob id) it wrote.
+  // Audit trail for builtin dataset imports and composite builds (fn-all test/importdataset.ts). One row per
+  // completed run. kind is 'import' (multi-dataset metafile) or 'composite'. metakey and datakey name the
+  // metafile and datafile used (for a composite, metakey is the generated build plan and there is no
+  // datakey), saved in the 'pipeline' bucket. datasets maps each builtin key to the dataset id (and data blob
+  // id) it wrote; for a composite, members gives the version of each member dataset it was built from.
   'pipeline':
     {
       FileOptions: { map: true },
@@ -417,6 +419,8 @@ export let Schemas: any = {
         official: 'BOOL',
         published: 'BOOL',
         force: 'BOOL',
+        kind: 'S',
+        members: 'M',
       },
       KeySchema: { id: 'HASH' },
     },

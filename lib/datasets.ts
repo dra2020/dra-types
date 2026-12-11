@@ -84,6 +84,11 @@ export interface DatasetMeta
 
 export type DatasetsMeta = { [dataset: string]: DatasetMeta };
 
+// For a dataset computed from other datasets (a composite), the version of each member used, keyed by builtin.
+// A member whose current dataid (or id), or modifyTime, differs means the composite is out of date.
+export interface DatasetSource { id: string, dataid: string, modifyTime: string }
+export type DatasetSources = { [builtin: string]: DatasetSource };
+
 // Database Record
 export interface Dataset
 {
@@ -104,6 +109,7 @@ export interface Dataset
   dotmap?: boolean,
   blobid?: string,
   dataid?: string,
+  sources?: DatasetSources,  // composites: the member dataset versions it was built from
   meta?: DatasetsMeta,
   groups?: G.GroupMapIndex,
   labels?: string[],
